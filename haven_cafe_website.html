@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HAVEN Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f3ede3;
+  --cream2:#f8f4ee;
+  --cream3:#ede5d8;
+  --gold:#b8975a;
+  --gold2:#c9a96e;
+  --green:#3b5a34;
+  --text:#3a3228;
+  --text2:#6b5f52;
+  --text3:#9a8e82;
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Lato',sans-serif;
+  background:var(--cream2);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding-top:var(--nav-h);
+  padding-bottom:60px;
+}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+
+/* FLORAL BG DECORATOR */
+.floral-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.floral-bg::before,
+.floral-bg::after{
+  content:'';position:absolute;
+  background-repeat:no-repeat;background-size:contain;
+  opacity:0.55;
+}
+/* Top-right cluster */
+.floral-bg::before{
+  top:-20px;right:-30px;
+  width:280px;height:280px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cellipse cx='200' cy='80' rx='60' ry='40' fill='%23d4c8b0' opacity='0.5' transform='rotate(-20,200,80)'/%3E%3Cellipse cx='230' cy='120' rx='45' ry='30' fill='%23c8bba0' opacity='0.4' transform='rotate(15,230,120)'/%3E%3Cellipse cx='170' cy='110' rx='50' ry='35' fill='%23d8cdb5' opacity='0.45' transform='rotate(-35,170,110)'/%3E%3Ccircle cx='210' cy='85' r='25' fill='%23e0d5bf' opacity='0.4'/%3E%3Ccircle cx='240' cy='110' r='18' fill='%23ccc0a8' opacity='0.35'/%3E%3Cellipse cx='180' cy='60' rx='30' ry='20' fill='%23d0c5ae' opacity='0.4' transform='rotate(10,180,60)'/%3E%3Cpath d='M150,150 Q180,100 220,80 Q200,130 160,160Z' fill='%23b8ad98' opacity='0.25'/%3E%3Cpath d='M250,50 Q270,80 260,120 Q240,90 245,55Z' fill='%23c4b89e' opacity='0.3'/%3E%3C/svg%3E");
+}
+/* Bottom-left cluster */
+.floral-bg::after{
+  bottom:-30px;left:-30px;
+  width:300px;height:300px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cellipse cx='100' cy='220' rx='65' ry='42' fill='%23d4c8b0' opacity='0.5' transform='rotate(20,100,220)'/%3E%3Cellipse cx='70' cy='180' rx='50' ry='32' fill='%23c8bba0' opacity='0.4' transform='rotate(-15,70,180)'/%3E%3Cellipse cx='130' cy='200' rx='55' ry='36' fill='%23d8cdb5' opacity='0.45' transform='rotate(35,130,200)'/%3E%3Ccircle cx='95' cy='215' r='28' fill='%23e0d5bf' opacity='0.4'/%3E%3Ccircle cx='60' cy='185' r='20' fill='%23ccc0a8' opacity='0.35'/%3E%3Cellipse cx='120' cy='240' rx='35' ry='22' fill='%23d0c5ae' opacity='0.4' transform='rotate(-10,120,240)'/%3E%3Cpath d='M50,150 Q30,200 60,240 Q80,200 65,155Z' fill='%23b8ad98' opacity='0.25'/%3E%3Cpath d='M150,270 Q120,250 80,260 Q110,240 155,255Z' fill='%23c4b89e' opacity='0.3'/%3E%3C/svg%3E");
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);
+  background:rgba(248,244,238,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(184,151,90,0.15);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+}
+.nav-logo{
+  display:flex;flex-direction:column;align-items:center;line-height:1;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nav-logo-haven{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:600;letter-spacing:5px;
+  color:var(--text);
+}
+.nav-logo-cafe{
+  font-family:'Dancing Script',cursive;
+  font-size:16px;color:var(--text2);
+  margin-top:-2px;
+}
+.nav-links{
+  display:flex;align-items:center;gap:0;list-style:none;
+  margin-left:auto;
+}
+.nav-link{
+  font-size:11.5px;letter-spacing:.5px;color:var(--text2);
+  padding:6px 10px;cursor:pointer;transition:color .2s;
+  font-weight:400;
+}
+.nav-link:hover,.nav-link.act{color:var(--text)}
+.nav-sep{color:var(--cream3);font-size:14px;line-height:1}
+.nav-call{
+  display:flex;align-items:center;gap:5px;
+  border:1px solid var(--text2);border-radius:100px;
+  padding:6px 14px;font-size:11.5px;letter-spacing:.5px;
+  color:var(--text2);cursor:pointer;transition:.2s;
+  background:transparent;margin-left:10px;
+}
+.nav-call:hover{background:var(--text);color:#fff;border-color:var(--text)}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:var(--text);transition:.3s}
+
+/* PAGES */
+.page{display:none;position:relative;z-index:1;min-height:calc(100vh - var(--nav-h) - 60px)}
+.page.on{display:block}
+
+/* BOTTOM NAV */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:1000;
+  background:rgba(248,244,238,0.97);
+  border-top:1px solid rgba(184,151,90,0.15);
+  height:60px;
+  display:flex;align-items:center;justify-content:space-around;
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;cursor:pointer;
+  font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--text3);padding:8px 12px;transition:color .2s;
+}
+.bnav-btn.act{color:var(--green)}
+.bnav-btn svg{width:18px;height:18px;stroke-width:1.5}
+
+/* ── HOME ── */
+.home-hero{
+  position:relative;width:100%;height:calc(100vh - var(--nav-h) - 60px);
+  min-height:400px;overflow:hidden;
+}
+.home-hero img{width:100%;height:100%;object-fit:cover}
+.home-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(30,25,20,.18),rgba(25,20,15,.5));
+}
+.home-hero-text{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:40px 24px;
+  text-align:left;
+}
+.home-hero-text h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,10vw,64px);font-weight:600;font-style:italic;
+  color:#fff;line-height:1.1;margin-bottom:6px;
+}
+.home-hero-text p{
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.8);margin-bottom:28px;font-weight:300;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-hero-solid{
+  background:rgba(255,255,255,.15);color:#fff;
+  border:1px solid rgba(255,255,255,.6);
+  padding:11px 26px;border-radius:100px;font-size:12px;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s;
+}
+.btn-hero-solid:hover{background:rgba(255,255,255,.25)}
+.btn-hero-outline{
+  background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+  padding:11px 26px;border-radius:100px;font-size:12px;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s;
+}
+.btn-hero-outline:hover{background:rgba(255,255,255,.1)}
+
+/* PAGE SECTION WRAPPER */
+.section{padding:44px 22px;max-width:860px;margin:0 auto}
+.sec-tag{
+  font-family:'Dancing Script',cursive;
+  font-size:15px;color:var(--gold);text-align:center;margin-bottom:2px;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,7vw,46px);font-weight:400;
+  color:var(--text);text-align:center;margin-bottom:6px;
+}
+.sec-title.italic{font-style:italic}
+.sec-sub{
+  font-size:13px;color:var(--text2);text-align:center;
+  margin-bottom:28px;font-weight:300;letter-spacing:.3px;
+}
+.gold-div{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:28px;
+}
+.gold-div::before,.gold-div::after{
+  content:'';flex:1;max-width:80px;height:1px;background:var(--gold2);opacity:.4;
+}
+.gold-div span{
+  font-family:'Dancing Script',cursive;font-size:14px;color:var(--gold);
+}
+
+/* ── ABOUT ── */
+.about-hero{position:relative;width:100%;height:280px;overflow:hidden}
+.about-hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.about-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(20,18,14,.2),rgba(20,18,14,.55));
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  padding:32px 28px;
+}
+.about-hero-overlay h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,8vw,50px);font-weight:600;font-style:italic;
+  color:#fff;margin-bottom:4px;
+}
+.about-hero-overlay p{
+  font-size:13px;color:rgba(255,255,255,.85);letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:300;
+}
+.about-divider{
+  height:3px;background:linear-gradient(to right,transparent,var(--cream3),transparent);
+}
+.about-body-wrap{
+  background:var(--cream2);padding:44px 24px;
+  max-width:620px;margin:0 auto;text-align:center;
+}
+.about-story-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,6vw,38px);font-weight:400;font-style:italic;
+  color:var(--text);margin-bottom:6px;
+}
+.about-story-script{
+  font-family:'Dancing Script',cursive;
+  font-size:13px;color:var(--gold);margin-bottom:28px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.about-story-script::before,.about-story-script::after{
+  content:'';flex:0 0 40px;height:1px;background:var(--gold2);opacity:.5;
+}
+.about-para{
+  font-size:14.5px;line-height:1.85;color:var(--text2);
+  margin-bottom:20px;font-weight:300;
+}
+.btn-pill{
+  display:inline-block;
+  background:var(--green);color:#fff;
+  border:none;padding:13px 36px;border-radius:100px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:.2s;margin-top:16px;
+}
+.btn-pill:hover{background:#2c4428}
+
+/* ── MENU ── */
+.menu-header{
+  text-align:center;padding:44px 24px 20px;
+  background:var(--cream2);position:relative;overflow:hidden;
+}
+.menu-cat{
+  max-width:860px;margin:0 auto;padding:20px 22px 32px;
+}
+.menu-cat-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;
+}
+.menu-cat-row.flip{direction:rtl}
+.menu-cat-row.flip > *{direction:ltr}
+.menu-cat-title{
+  display:flex;align-items:center;gap:8px;margin-bottom:18px;
+}
+.menu-cat-title h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:500;font-style:italic;color:var(--text);
+}
+.cat-leaf{
+  font-family:'Dancing Script',cursive;
+  font-size:18px;color:var(--gold2);line-height:1;
+}
+.menu-items{display:flex;flex-direction:column;gap:0}
+.menu-item{
+  font-size:14px;color:var(--text2);padding:9px 0;
+  border-bottom:1px solid rgba(184,151,90,.12);
+  display:flex;align-items:center;gap:8px;font-weight:300;
+}
+.menu-item::before{
+  content:'·';color:var(--gold2);font-size:20px;line-height:1;flex:0 0 auto;
+}
+.menu-item-price{margin-left:auto;color:var(--gold);font-size:13px;font-weight:400}
+.menu-photo{
+  border-radius:10px;overflow:hidden;
+  height:200px;box-shadow:0 2px 16px rgba(0,0,0,.07);
+}
+.menu-sep{
+  border:none;border-top:1px solid rgba(184,151,90,.15);
+  max-width:860px;margin:0 auto;
+}
+.menu-order-wrap{text-align:center;padding:32px 20px 48px}
+
+/* ── GALLERY ── */
+.gallery-header{
+  text-align:center;padding:44px 24px 24px;
+  background:var(--cream2);
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,160px);
+  gap:6px;
+  padding:0 16px 16px;
+  max-width:860px;margin:0 auto;
+}
+.g-cell{overflow:hidden;border-radius:6px}
+.g-cell img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.g-cell:hover img{transform:scale(1.04)}
+/* Center row middle cell is slightly taller — done via grid-row span */
+.g-tall{grid-row:span 1;align-self:stretch}
+
+/* ── REVIEWS ── */
+.reviews-header{
+  text-align:center;padding:44px 24px 20px;
+  background:var(--cream2);
+}
+.stars-row{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  margin-bottom:32px;
+}
+.stars-row span{
+  color:var(--gold);font-size:22px;letter-spacing:2px;
+}
+.reviews-list{
+  max-width:600px;margin:0 auto;
+  padding:0 20px 48px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.review-card{
+  background:#fff;border-radius:12px;
+  padding:22px 22px 18px;
+  border:1px solid rgba(184,151,90,.12);
+}
+.review-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-style:italic;font-weight:600;
+  color:var(--text);margin-bottom:8px;
+}
+.review-body{
+  font-size:13px;color:var(--text2);line-height:1.7;
+  margin-bottom:14px;font-weight:300;
+}
+.review-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.review-stars{color:var(--gold);font-size:13px;letter-spacing:3px}
+.review-name{
+  font-size:12.5px;color:var(--text3);font-style:italic;
+}
+
+/* ── VISIT ── */
+.visit-header{text-align:center;padding:44px 24px 20px;background:var(--cream2)}
+.visit-body{max-width:860px;margin:0 auto;padding:0 20px 48px}
+.visit-photo{border-radius:12px;overflow:hidden;height:240px;margin-bottom:28px}
+.visit-info-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:14px;margin-bottom:28px;
+}
+.visit-card{
+  background:#fff;border-radius:12px;
+  padding:22px 18px;
+  border:1px solid rgba(184,151,90,.12);
+  text-align:center;
+}
+.visit-icon{font-size:22px;display:block;margin-bottom:10px}
+.visit-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-style:italic;font-weight:500;
+  color:var(--text);margin-bottom:8px;
+}
+.visit-card p,.visit-card a{
+  font-size:13px;color:var(--text2);line-height:1.75;font-weight:300;
+}
+.visit-card a{color:var(--gold)}
+.map-wrap{border-radius:12px;overflow:hidden;margin-bottom:32px;height:240px}
+.form-wrap{
+  background:#fff;border-radius:14px;
+  padding:32px 24px;
+  border:1px solid rgba(184,151,90,.12);
+}
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-style:italic;font-weight:500;
+  color:var(--text);text-align:center;margin-bottom:4px;
+}
+.form-sub{
+  font-family:'Dancing Script',cursive;
+  font-size:13px;color:var(--gold);text-align:center;margin-bottom:24px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text3)}
+.fg input,.fg select,.fg textarea{
+  border:1px solid rgba(184,151,90,.25);border-radius:8px;
+  padding:11px 13px;font-size:13.5px;color:var(--text);
+  background:var(--cream2);outline:none;transition:border-color .2s;font-weight:300;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold2)}
+.form-success{
+  text-align:center;color:var(--green);font-size:14px;
+  margin-top:14px;display:none;font-style:italic;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .nav-links,.nav-sep-wrap{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:var(--nav-h);left:0;right:0;
+    background:var(--cream2);border-bottom:1px solid rgba(184,151,90,.15);
+    padding:10px 0;z-index:999;
+  }
+  .nav-links.open li{border-bottom:1px solid rgba(184,151,90,.1)}
+  .nav-link{padding:13px 22px;font-size:13px}
+  .ham{display:flex}
+  .nav-call{margin-left:auto}
+  .menu-cat-row{grid-template-columns:1fr;gap:16px}
+  .menu-cat-row.flip{direction:ltr}
+  .gallery-grid{grid-template-rows:repeat(3,120px)}
+  .form-grid{grid-template-columns:1fr}
+  .visit-info-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-cell{height:120px}
+  .visit-info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="floral-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <button class="ham" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-logo">
+    <span class="nav-logo-haven">HAVEN</span>
+    <span class="nav-logo-cafe">café</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><span class="nav-link act" onclick="go('home')">Home</span></li>
+    <li class="nav-sep-wrap"><span class="nav-sep">|</span></li>
+    <li><span class="nav-link" onclick="go('visit')">Visit</span></li>
+    <li class="nav-sep-wrap"><span class="nav-sep">|</span></li>
+    <li><span class="nav-link" onclick="go('gallery')">Gallery</span></li>
+  </ul>
+  <a href="tel:09060476559" class="nav-call">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    Call
+  </a>
+</nav>
+
+<main>
+
+<!-- ═══════ HOME ═══════ -->
+<section id="home" class="page on">
+  <div class="home-hero">
+    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1200&q=85" alt="Haven Café interior"/>
+    <div class="home-hero-overlay"></div>
+    <div class="home-hero-text">
+      <h1>Your safe haven<br/>in Abuja</h1>
+      <p>A calm escape · Handcrafted drinks</p>
+      <div class="hero-btns">
+        <button class="btn-hero-solid" onclick="go('menu')">View Menu</button>
+        <button class="btn-hero-outline" onclick="go('visit')">Visit Us</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured drinks -->
+  <div class="section">
+    <div class="sec-tag">Crafted with love</div>
+    <h2 class="sec-title italic">Featured Drinks</h2>
+    <div class="gold-div"><span>~ Sip &amp; Savour ~</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px">
+      <div style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(184,151,90,.12)">
+        <div style="height:190px;overflow:hidden"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Matcha"/></div>
+        <div style="padding:18px 18px 20px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--text);margin-bottom:5px">Classic Matcha</div>
+          <div style="font-size:12.5px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:10px">Ceremonial-grade matcha with steamed oat milk</div>
+          <div style="font-size:14px;color:var(--gold)">₦3,500</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(184,151,90,.12)">
+        <div style="height:190px;overflow:hidden"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Latte"/></div>
+        <div style="padding:18px 18px 20px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--text);margin-bottom:5px">Haven Latte</div>
+          <div style="font-size:12.5px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:10px">Signature espresso with vanilla cream foam</div>
+          <div style="font-size:14px;color:var(--gold)">₦3,200</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(184,151,90,.12)">
+        <div style="height:190px;overflow:hidden"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80" alt="Strawberry Matcha"/></div>
+        <div style="padding:18px 18px 20px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--text);margin-bottom:5px">Strawberry Matcha</div>
+          <div style="font-size:12.5px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:10px">Layered matcha with fresh strawberry purée</div>
+          <div style="font-size:14px;color:var(--gold)">₦4,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery band -->
+  <div style="background:var(--green);padding:48px 20px;text-align:center">
+    <div style="font-family:'Dancing Script',cursive;font-size:15px;color:rgba(255,255,255,.6);margin-bottom:4px">Discover Haven</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,42px);font-weight:400;color:#fff;margin-bottom:24px">A Peek Inside</h2>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;max-width:800px;margin:0 auto 28px;border-radius:10px;overflow:hidden;height:260px">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&q=80" alt="Interior" style="border-radius:0"/>
+      <div style="display:grid;grid-rows:1fr 1fr;gap:8px;height:260px">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Coffee" style="height:126px;border-radius:0"/>
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=80" alt="Food" style="height:126px;border-radius:0"/>
+      </div>
+      <div style="display:grid;grid-rows:1fr 1fr;gap:8px;height:260px">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Cake" style="height:126px;border-radius:0"/>
+        <img src="https://images.unsplash.com/photo-1634937816720-7aba6f64a3f6?w=400&q=80" alt="Matcha" style="height:126px;border-radius:0"/>
+      </div>
+    </div>
+    <button onclick="go('gallery')" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:12px 28px;border-radius:100px;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer">View Full Gallery</button>
+  </div>
+
+  <!-- Testimonial strip -->
+  <div style="background:var(--cream);padding:44px 24px;text-align:center;border-top:1px solid rgba(184,151,90,.1);border-bottom:1px solid rgba(184,151,90,.1)">
+    <div style="color:var(--gold);font-size:20px;letter-spacing:4px;margin-bottom:16px">★★★★★</div>
+    <blockquote style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,5vw,34px);font-style:italic;color:var(--text);max-width:560px;margin:0 auto 12px;font-weight:400;line-height:1.4">"The most beautiful café in Abuja."</blockquote>
+    <p style="font-size:12.5px;color:var(--text3);letter-spacing:1px">— Sarah O.</p>
+  </div>
+
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about" class="page">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1200&q=85" alt="Haven interior"/>
+    <div class="about-hero-overlay">
+      <h1>Welcome to HAVEN</h1>
+      <p>A calm escape in Abuja</p>
+    </div>
+  </div>
+  <div class="about-divider"></div>
+  <div class="about-body-wrap">
+    <h2 class="about-story-title">Our Story</h2>
+    <div class="about-story-script">
+      <span>✦ With Love ✦</span>
+    </div>
+    <p class="about-para">HAVEN Café was born from a desire to create a peaceful retreat in Abuja. Our vision is to offer a sanctuary where you can unwind and enjoy handcrafted drinks and delicate bites in a serene, nature-inspired setting.</p>
+    <p class="about-para">At Haven, we hope to bring joy and tranquillity to every visitor, providing a meaningful escape from the hustle and bustle of daily life. 🌿🍃🌸</p>
+    <button class="btn-pill" onclick="go('visit')">Visit Us</button>
+  </div>
+</section>
+
+<!-- ═══════ MENU ═══════ -->
+<section id="menu" class="page">
+  <div class="menu-header">
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,8vw,50px);font-weight:400;font-style:italic;color:var(--text);margin-bottom:4px">Our Menu</h1>
+    <div class="gold-div"><span>~ Crafted with Love ~</span></div>
+  </div>
+
+  <!-- Coffee -->
+  <div class="menu-cat">
+    <div class="menu-cat-row">
+      <div>
+        <div class="menu-cat-title">
+          <span class="cat-leaf">~</span>
+          <h2>Coffee</h2>
+          <span class="cat-leaf">~</span>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">Latte<span class="menu-item-price">₦3,200</span></div>
+          <div class="menu-item">Cappuccino<span class="menu-item-price">₦3,000</span></div>
+          <div class="menu-item">Iced Coffee<span class="menu-item-price">₦3,500</span></div>
+          <div class="menu-item">Americano<span class="menu-item-price">₦2,500</span></div>
+          <div class="menu-item">Cold Brew<span class="menu-item-price">₦3,800</span></div>
+        </div>
+      </div>
+      <div class="menu-photo">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee"/>
+      </div>
+    </div>
+  </div>
+  <hr class="menu-sep"/>
+
+  <!-- Matcha -->
+  <div class="menu-cat">
+    <div class="menu-cat-row flip">
+      <div>
+        <div class="menu-cat-title">
+          <span class="cat-leaf">~</span>
+          <h2>Matcha</h2>
+          <span class="cat-leaf">~</span>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">Classic Matcha<span class="menu-item-price">₦3,500</span></div>
+          <div class="menu-item">Strawberry Matcha<span class="menu-item-price">₦4,000</span></div>
+          <div class="menu-item">Iced Matcha<span class="menu-item-price">₦3,800</span></div>
+          <div class="menu-item">Matcha Lemonade<span class="menu-item-price">₦4,200</span></div>
+        </div>
+      </div>
+      <div class="menu-photo">
+        <img src="https://images.unsplash.com/photo-1634937816720-7aba6f64a3f6?w=600&q=80" alt="Matcha"/>
+      </div>
+    </div>
+  </div>
+  <hr class="menu-sep"/>
+
+  <!-- Bites -->
+  <div class="menu-cat">
+    <div class="menu-cat-row">
+      <div>
+        <div class="menu-cat-title">
+          <span class="cat-leaf">~</span>
+          <h2>Bites</h2>
+          <span class="cat-leaf">~</span>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">Waffles<span class="menu-item-price">₦4,500</span></div>
+          <div class="menu-item">Croissant<span class="menu-item-price">₦3,000</span></div>
+          <div class="menu-item">Pastries<span class="menu-item-price">₦2,500</span></div>
+          <div class="menu-item">English Breakfast<span class="menu-item-price">₦7,500</span></div>
+          <div class="menu-item">Cakes (slice)<span class="menu-item-price">₦3,500</span></div>
+        </div>
+      </div>
+      <div class="menu-photo">
+        <img src="https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?w=600&q=80" alt="Waffles"/>
+      </div>
+    </div>
+  </div>
+  <hr class="menu-sep"/>
+
+  <!-- Teas -->
+  <div class="menu-cat">
+    <div class="menu-cat-row flip">
+      <div>
+        <div class="menu-cat-title">
+          <span class="cat-leaf">~</span>
+          <h2>Teas</h2>
+          <span class="cat-leaf">~</span>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">Chamomile<span class="menu-item-price">₦2,800</span></div>
+          <div class="menu-item">Peppermint Tea<span class="menu-item-price">₦2,800</span></div>
+          <div class="menu-item">Hibiscus Iced Tea<span class="menu-item-price">₦3,200</span></div>
+          <div class="menu-item">Earl Grey<span class="menu-item-price">₦2,800</span></div>
+        </div>
+      </div>
+      <div class="menu-photo">
+        <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80" alt="Tea"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-order-wrap">
+    <a href="mailto:havencafe100@gmail.com" class="btn-pill">Order Online</a>
+  </div>
+</section>
+
+<!-- ═══════ GALLERY ═══════ -->
+<section id="gallery" class="page">
+  <div class="gallery-header">
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,8vw,50px);font-weight:400;font-style:italic;color:var(--text);margin-bottom:6px">Gallery</h1>
+    <p style="font-size:13.5px;color:var(--text2);font-style:italic;font-weight:300">Discover the HAVEN experience</p>
+  </div>
+  <div class="gallery-grid">
+    <!-- Row 1 -->
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=700&q=80" alt="Interior 1"/></div>
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=700&q=80" alt="Interior 2"/></div>
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80" alt="Interior 3"/></div>
+    <!-- Row 2 -->
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Croissant"/></div>
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=80" alt="Latte Cake"/></div>
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&q=80" alt="Matcha"/></div>
+    <!-- Row 3 -->
+    <div class="g-cell" style="grid-column:span 2"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=900&q=80" alt="Wide interior"/></div>
+    <div class="g-cell"><img src="https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?w=700&q=80" alt="Waffles"/></div>
+  </div>
+</section>
+
+<!-- ═══════ REVIEWS ═══════ -->
+<section id="reviews" class="page">
+  <div class="reviews-header">
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,8vw,50px);font-weight:400;font-style:italic;color:var(--text);margin-bottom:6px">Reviews</h1>
+    <p style="font-size:13.5px;color:var(--text2);font-style:italic;font-weight:300;margin-bottom:20px">What our customers are saying</p>
+    <div class="stars-row"><span>★★★★★</span></div>
+  </div>
+  <div class="reviews-list">
+    <div class="review-card">
+      <div class="review-headline">"The most beautiful café in Abuja 🍃</div>
+      <p class="review-body">The ambiance is truly stunning and the coffee is top-notch. I find myself coming back every weekend.</p>
+      <div class="review-footer">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-name">Sarah O.</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-headline">" Absolutely love the matcha here!</div>
+      <p class="review-body">So fresh, silky, and elegant. This has become my go-to weekend spot in Abuja.</p>
+      <div class="review-footer">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-name">James T.</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-headline">" HAVEN Café is a hidden gem.</div>
+      <p class="review-body">Peaceful from the moment you walk in. The aesthetic and ambiance is just perfect.</p>
+      <div class="review-footer">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-name">Rummi A.</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-headline">" Best place to unwind in Abuja.</div>
+      <p class="review-body">The décor, the drinks, the vibe — everything feels intentional and beautiful here.</p>
+      <div class="review-footer">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-name">Tobi M.</span>
+      </div>
+    </div>
+    <div style="text-align:center;padding-top:20px">
+      <a href="https://instagram.com/thehavencafe_" target="_blank" class="btn-pill">@thehavencafe_ on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ VISIT ═══════ -->
+<section id="visit" class="page">
+  <div class="visit-header">
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,8vw,50px);font-weight:400;font-style:italic;color:var(--text);margin-bottom:6px">Visit Us</h1>
+    <p style="font-size:13.5px;color:var(--text2);font-style:italic;font-weight:300">Come experience the calm</p>
+  </div>
+  <div class="visit-body">
+    <div class="visit-photo">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1000&q=85" alt="Haven Café"/>
+    </div>
+    <div class="visit-info-grid">
+      <div class="visit-card">
+        <span class="visit-icon">📍</span>
+        <h3>Location</h3>
+        <p>NICON Luxury Hotel<br/>Plot 903 Tafawa Balewa Way<br/>Abuja, FCT, Nigeria</p>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">🕐</span>
+        <h3>Hours</h3>
+        <p>Mon–Fri: 8am – 8pm<br/>Sat–Sun: 9am – 9pm<br/>Public Holidays: 10am – 6pm</p>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">📞</span>
+        <h3>Contact</h3>
+        <p><a href="tel:09060476559">0906 047 6559</a><br/><a href="mailto:havencafe100@gmail.com">havencafe100@gmail.com</a></p>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">📸</span>
+        <h3>Follow Us</h3>
+        <p><a href="https://instagram.com/thehavencafe_" target="_blank">@thehavencafe_</a><br/><a href="https://tiktok.com/@thehavencafe_" target="_blank">TikTok: @thehavencafe_</a></p>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe title="Haven Café Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.2!2d7.4898!3d9.0765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0bcde3fada85%3A0x5b4a80b87fb5a69e!2sNICON%20Luxury%20Hotel%2C%20Abuja!5e0!3m2!1sen!2sng!4v1" width="100%" height="240" style="border:0" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="form-wrap">
+      <div class="form-title">Private Booking Inquiry</div>
+      <div class="form-sub">~ Birthdays · Photoshoots · Events ~</div>
+      <div class="form-grid">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"/></div>
+        <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="0906 047 6559"/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="fg"><label>Event Type</label>
+          <select>
+            <option>Birthday Party</option>
+            <option>Photoshoot</option>
+            <option>Corporate Event</option>
+            <option>Intimate Gathering</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg full"><label>Message</label><textarea rows="4" placeholder="Tell us about your event…"></textarea></div>
+        <div class="fg full"><button class="btn-pill" style="width:100%" onclick="submitForm(event)">Send Inquiry</button></div>
+      </div>
+      <p class="form-success" id="formOk">✓ Thank you! We'll reach out within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bnav-btn act" data-p="home" onclick="go('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Home
+  </button>
+  <button class="bnav-btn" data-p="menu" onclick="go('menu')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Menu
+  </button>
+  <button class="bnav-btn" data-p="gallery" onclick="go('gallery')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    Gallery
+  </button>
+  <button class="bnav-btn" data-p="reviews" onclick="go('reviews')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Reviews
+  </button>
+  <button class="bnav-btn" data-p="visit" onclick="go('visit')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Visit
+  </button>
+</nav>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  const t=document.getElementById(id);
+  if(t){t.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+  document.querySelectorAll('.nav-link').forEach(a=>{
+    a.classList.toggle('act',a.getAttribute('onclick')===`go('${id}')`);
+  });
+  document.querySelectorAll('.bnav-btn').forEach(b=>{
+    b.classList.toggle('act',b.dataset.p===id);
+  });
+  document.getElementById('navLinks').classList.remove('open');
+}
+document.getElementById('ham').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+function submitForm(e){
+  e.preventDefault();
+  const el=document.getElementById('formOk');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',4000);
+}
+</script>
+</body>
+</html>
